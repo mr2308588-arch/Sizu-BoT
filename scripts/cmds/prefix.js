@@ -1,10 +1,27 @@
 const fs = require("fs-extra");
 const { utils } = global;
 
+const VIDEO_URL = "https://files.catbox.moe/mu7ax3.gif";
+
+async function replyWithVideo(message, body, callback) {
+	try {
+		const attachment = await utils.getStreamFromURL(VIDEO_URL);
+
+		return message.reply({
+			body,
+			attachment
+		}, callback);
+	}
+	catch (err) {
+		console.error("[PREFIX VIDEO ERROR]", err);
+		return message.reply(body, callback);
+	}
+}
+
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "2.1",
+		version: "2.2",
 		author: "Sumon",
 		countDown: 5,
 		role: 0,
@@ -12,17 +29,25 @@ module.exports = {
 		category: "config",
 		guide: {
 			en:
-				"   {pn} <NEW PREFIX> : CHANGE GROUP PREFIX"
-				+ "\n   EXAMPLE: {pn} !"
-				+ "\n\n   {pn} <NEW PREFIX> -g : CHANGE GLOBAL PREFIX (ADMIN ONLY)"
-				+ "\n   EXAMPLE: {pn} ! -g"
-				+ "\n\n   {pn} reset : RESET GROUP PREFIX"
-				+ "\n\n   TYPE PREFIX TO VIEW CURRENT PREFIX"
+				"{pn} <NEW PREFIX> : CHANGE GROUP PREFIX"
+				+ "\nEXAMPLE: {pn} !"
+				+ "\n\n{pn} <NEW PREFIX> -g : CHANGE GLOBAL PREFIX (ADMIN ONLY)"
+				+ "\nEXAMPLE: {pn} ! -g"
+				+ "\n\n{pn} reset : RESET GROUP PREFIX"
+				+ "\n\nTYPE PREFIX TO VIEW CURRENT PREFIX"
 		}
 	},
 
 	langs: {
 		en: {
+			usage:
+				"╭━━━『 ⚠️ 𝗣𝗥𝗘𝗙𝗜𝗫 𝗛𝗘𝗟𝗣 』━━━╮\n" +
+				"┃\n" +
+				"┃ 🔰 𝗨𝗦𝗘: PREFIX <NEW PREFIX>\n" +
+				"┃ 💎 𝗘𝗫𝗔𝗠𝗣𝗟𝗘: PREFIX !\n" +
+				"┃\n" +
+				"╰━━━━━━━━━━━━━━━━━━━━╯",
+
 			reset:
 				"╭━━━『 ♻️ 𝗣𝗥𝗘𝗙𝗜𝗫 𝗥𝗘𝗦𝗘𝗧 』━━━╮\n" +
 				"┃\n" +
@@ -38,8 +63,16 @@ module.exports = {
 				"┃\n" +
 				"┃ ❌ 𝗔𝗗𝗠𝗜𝗡 𝗢𝗡𝗟𝗬!\n" +
 				"┃\n" +
-				"┃ 👑 𝗢𝗡𝗟𝗬 𝗕𝗢𝗧 𝗔𝗗𝗠𝗜𝗡𝗜𝗦𝗧𝗥𝗔𝗧𝗢𝗥𝗦\n" +
-				"┃ 𝗖𝗔𝗡 𝗖𝗛𝗔𝗡𝗚𝗘 𝗧𝗛𝗘 𝗚𝗟𝗢𝗕𝗔𝗟 𝗣𝗥𝗘𝗙𝗜𝗫!\n" +
+				"┃ 👑 𝗢𝗡𝗟𝗬 𝗕𝗢𝗧 𝗔𝗗𝗠𝗜𝗡𝗦\n" +
+				"┃ 𝗖𝗔𝗡 𝗖𝗛𝗔𝗡𝗚𝗘 𝗚𝗟𝗢𝗕𝗔𝗟 𝗣𝗥𝗘𝗙𝗜𝗫!\n" +
+				"┃\n" +
+				"╰━━━━━━━━━━━━━━━━━━━━╯",
+
+			invalid:
+				"╭━━━『 ❌ 𝗜𝗡𝗩𝗔𝗟𝗜𝗗 𝗣𝗥𝗘𝗙𝗜𝗫 』━━━╮\n" +
+				"┃\n" +
+				"┃ ⚠️ 𝗣𝗥𝗘𝗙𝗜𝗫 𝗠𝗨𝗦𝗧 𝗡𝗢𝗧 𝗘𝗫𝗖𝗘𝗘𝗗\n" +
+				"┃ 𝟭𝟬 𝗖𝗛𝗔𝗥𝗔𝗖𝗧𝗘𝗥𝗦!\n" +
 				"┃\n" +
 				"╰━━━━━━━━━━━━━━━━━━━━╯",
 
@@ -49,8 +82,7 @@ module.exports = {
 				"┃ ⚙️ 𝗚𝗟𝗢𝗕𝗔𝗟 𝗣𝗥𝗘𝗙𝗜𝗫 𝗖𝗛𝗔𝗡𝗚𝗘\n" +
 				"┃\n" +
 				"┃ 🔰 𝗬𝗢𝗨 𝗔𝗥𝗘 𝗔𝗕𝗢𝗨𝗧 𝗧𝗢 𝗖𝗛𝗔𝗡𝗚𝗘\n" +
-				"┃ 𝗧𝗛𝗘 𝗣𝗥𝗘𝗙𝗜𝗫 𝗢𝗙 𝗧𝗛𝗘 𝗘𝗡𝗧𝗜𝗥𝗘\n" +
-				"┃ 𝗕𝗢𝗧 𝗦𝗬𝗦𝗧𝗘𝗠!\n" +
+				"┃ 𝗧𝗛𝗘 𝗘𝗡𝗧𝗜𝗥𝗘 𝗕𝗢𝗧 𝗦𝗬𝗦𝗧𝗘𝗠!\n" +
 				"┃\n" +
 				"┃ 💙 𝗥𝗘𝗔𝗖𝗧 𝗧𝗢 𝗧𝗛𝗜𝗦 𝗠𝗘𝗦𝗦𝗔𝗚𝗘\n" +
 				"┃ 𝗧𝗢 𝗖𝗢𝗡𝗙𝗜𝗥𝗠 𝗧𝗛𝗘 𝗖𝗛𝗔𝗡𝗚𝗘!\n" +
@@ -63,8 +95,7 @@ module.exports = {
 				"┃ 🔧 𝗚𝗥𝗢𝗨𝗣 𝗣𝗥𝗘𝗙𝗜𝗫 𝗖𝗛𝗔𝗡𝗚𝗘\n" +
 				"┃\n" +
 				"┃ 💬 𝗬𝗢𝗨 𝗔𝗥𝗘 𝗔𝗕𝗢𝗨𝗧 𝗧𝗢 𝗖𝗛𝗔𝗡𝗚𝗘\n" +
-				"┃ 𝗧𝗛𝗘 𝗖𝗢𝗠𝗠𝗔𝗡𝗗 𝗣𝗥𝗘𝗙𝗜𝗫 𝗙𝗢𝗥\n" +
-				"┃ 𝗧𝗛𝗜𝗦 𝗚𝗥𝗢𝗨𝗣!\n" +
+				"┃ 𝗧𝗛𝗜𝗦 𝗚𝗥𝗢𝗨𝗣'𝗦 𝗣𝗥𝗘𝗙𝗜𝗫!\n" +
 				"┃\n" +
 				"┃ 💙 𝗥𝗘𝗔𝗖𝗧 𝗧𝗢 𝗧𝗛𝗜𝗦 𝗠𝗘𝗦𝗦𝗔𝗚𝗘\n" +
 				"┃ 𝗧𝗢 𝗖𝗢𝗡𝗙𝗜𝗥𝗠 𝗧𝗛𝗘 𝗖𝗛𝗔𝗡𝗚𝗘!\n" +
@@ -79,7 +110,7 @@ module.exports = {
 				"┃ 🌐 𝗡𝗘𝗪 𝗣𝗥𝗘𝗙𝗜𝗫: 【 %1 】\n" +
 				"┃\n" +
 				"┃ 🚀 𝗘𝗡𝗧𝗜𝗥𝗘 𝗕𝗢𝗧 𝗦𝗬𝗦𝗧𝗘𝗠\n" +
-				"┃ 𝗛𝗔𝗦 𝗕𝗘𝗘𝗡 𝗨𝗣𝗗𝗔𝗧𝗘𝗗!\n" +
+				"┃ 𝗨𝗣𝗗𝗔𝗧𝗘𝗗 𝗦𝗨𝗖𝗖𝗘𝗦𝗦𝗙𝗨𝗟𝗟𝗬!\n" +
 				"┃\n" +
 				"╰━━━━━━━━━━━━━━━━━━━━╯\n" +
 				"⚡ 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗦𝗨𝗠𝗢𝗡 ⚡",
@@ -109,7 +140,7 @@ module.exports = {
 				"┃ 👑 𝗗𝗘𝗩𝗘𝗟𝗢𝗣𝗘𝗥: 𝗦𝗨𝗠𝗢𝗡\n" +
 				"┃\n" +
 				"╰━━━━━━━━━━━━━━━━━━━━╯\n" +
-				"💙 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗦𝗨𝗠𝗢𝗡"
+				""
 		}
 	},
 
@@ -123,7 +154,7 @@ module.exports = {
 		getLang
 	}) {
 		if (!args[0])
-			return message.SyntaxError();
+			return replyWithVideo(message, getLang("usage"));
 
 		if (args[0].toLowerCase() === "reset") {
 			await threadsData.set(
@@ -132,17 +163,23 @@ module.exports = {
 				"data.prefix"
 			);
 
-			return message.reply(
+			return replyWithVideo(
+				message,
 				getLang("reset", global.GoatBot.config.prefix)
 			);
 		}
 
 		const newPrefix = args[0];
 
-		if (newPrefix.length > 10)
-			return message.reply(
-				"❌ 𝗜𝗡𝗩𝗔𝗟𝗜𝗗 𝗣𝗥𝗘𝗙𝗜𝗫!\n\n𝗣𝗥𝗘𝗙𝗜𝗫 𝗠𝗨𝗦𝗧 𝗡𝗢𝗧 𝗘𝗫𝗖𝗘𝗘𝗗 𝟭𝟬 𝗖𝗛𝗔𝗥𝗔𝗖𝗧𝗘𝗥𝗦!"
+		if (
+			newPrefix.length > 10 ||
+			!newPrefix.trim()
+		) {
+			return replyWithVideo(
+				message,
+				getLang("invalid")
 			);
+		}
 
 		const formSet = {
 			commandName,
@@ -153,12 +190,16 @@ module.exports = {
 
 		if (args[1] === "-g") {
 			if (role < 2)
-				return message.reply(getLang("onlyAdmin"));
+				return replyWithVideo(
+					message,
+					getLang("onlyAdmin")
+				);
 
 			formSet.setGlobal = true;
 		}
 
-		return message.reply(
+		return replyWithVideo(
+			message,
 			getLang(
 				formSet.setGlobal
 					? "confirmGlobal"
@@ -188,11 +229,20 @@ module.exports = {
 		const {
 			author,
 			newPrefix,
-			setGlobal
+			setGlobal,
+			messageID
 		} = Reaction;
 
 		if (event.userID !== author)
 			return;
+
+		// DELETE OLD CONFIRMATION MESSAGE
+		try {
+			await message.unsend(messageID);
+		}
+		catch (err) {
+			console.error("[PREFIX DELETE ERROR]", err);
+		}
 
 		if (setGlobal) {
 			global.GoatBot.config.prefix = newPrefix;
@@ -206,7 +256,8 @@ module.exports = {
 				)
 			);
 
-			return message.reply(
+			return replyWithVideo(
+				message,
 				getLang("successGlobal", newPrefix)
 			);
 		}
@@ -217,7 +268,8 @@ module.exports = {
 			"data.prefix"
 		);
 
-		return message.reply(
+		return replyWithVideo(
+			message,
 			getLang("successThisThread", newPrefix)
 		);
 	},
@@ -232,7 +284,8 @@ module.exports = {
 			event.body.trim().toLowerCase() === "prefix"
 		) {
 			return () => {
-				return message.reply(
+				return replyWithVideo(
+					message,
 					getLang(
 						"myPrefix",
 						global.GoatBot.config.prefix,
